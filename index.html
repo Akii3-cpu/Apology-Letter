@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Date Letter</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      background: #cce7ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .envelope {
+      width: 320px;
+      height: 200px;
+      position: relative;
+      background: #fff;
+      border: 2px solid #1e4fa3;
+      border-radius: 8px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      perspective: 1000px;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #1e90ff;
+      clip-path: polygon(0 0, 100% 0, 50% 50%);
+      transform-origin: top;
+      transition: transform 1s ease-in-out;
+      z-index: 3;
+    }
+
+    .letter {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      color: #003366;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.85rem;
+      padding: 16px;
+      box-sizing: border-box;
+      transition: top 1s ease-in-out;
+      z-index: 2;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(-180deg);
+    }
+
+    .envelope.open .letter {
+      top: 0;
+    }
+
+    .rose {
+      position: absolute;
+      bottom: -180px;
+      width: 50px;
+      height: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transition: bottom 1s ease-in-out, opacity 1s ease-in-out;
+      z-index: 1;
+    }
+
+    .rose.show {
+      bottom: -10px;
+      opacity: 1;
+    }
+
+    .rose-stem {
+      width: 5px;
+      height: 90px;
+      background: #2d7a2d;
+    }
+
+    .rose-head {
+      position: relative;
+      width: 44px;
+      height: 44px;
+    }
+
+    .rose-head svg {
+      width: 44px;
+      height: 44px;
+    }
+
+    .rose.left  { left: 18%; }
+    .rose.center { left: 50%; transform: translateX(-50%); }
+    .rose.right { right: 18%; }
+  </style>
+</head>
+<body>
+
+  <div class="envelope" onclick="openEnvelope()">
+    <div class="flap"></div>
+    <div class="letter">
+      Hi baby, I'm so sorry for what I did earlier, I know it was truly wrong and I take all accountability for it. I'm sorry if it always irritated you and made you cry in some way. I didn't mean for this to get out of hand. I hope that this letter will make you feel better. Wo ai ni 🤍<br><br>— Aki mwa mwa
+    </div>
+  </div>
+
+  <div class="rose left">
+    <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="22" cy="22" r="10" fill="white" stroke="#ccc" stroke-width="1"/>
+      <ellipse cx="22" cy="14" rx="8" ry="10" fill="white" stroke="#ccc" stroke-width="0.8"/>
+      <ellipse cx="30" cy="19" rx="8" ry="10" fill="white" stroke="#ccc" stroke-width="0.8" transform="rotate(45 30 19)"/>
+      <ellipse cx="14" cy="19" rx="8" ry="10" fill="white" stroke="#ccc" stroke-width="0.8" transform="rotate(-45 14 19)"/>
+      <ellipse cx="29" cy="29" rx="7" ry="9" fill="white" stroke="#ccc" stroke-width="0.8" transform="rotate(120 29 29)"/>
+      <ellipse cx="15" cy="29" rx="7" ry="9" fill="white" stroke="#ccc" stroke-width="0.8" transform="rotate(-120 15 29)"/>
+      <circle cx="22" cy="22" r="6" fill="#f9f9f9" stroke="#ddd" stroke-width="0.5"/>
+    </svg>
+    <div class="rose-stem"></div>
+  </div>
+
+  <div class="rose center">
+    <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="22" cy="22" r="10" fill="white" stroke="#ccc" stroke-width="1"/>
+      <ellipse cx="22" cy="14" rx="8" ry="10" fill="white" stroke="#ccc" stroke-width="0.8"/>
+      <ellipse cx="30" cy="19" rx="8" ry="10" fill="white" stroke="#ccc" stroke-width="0.8" transform="rotate(45 30 19)"/>
+      <ellipse cx="14" cy="19" rx="8" ry="10" fill="white" stroke="#ccc" stroke-width="0.8" transform="rotate(-45 14 19)"/>
+      <ellipse cx="29" cy="29" rx="7" ry="9" fill="white" stroke="#ccc" stroke-width="0.8" transform="rotate(120 29 29)"/>
+      <ellipse cx="15" cy="29" rx="7" ry="9" fill="white" stroke="#ccc" stroke-width="0.8" transform="rotate(-120 15 29)"/>
+      <circle cx="22" cy="22" r="6" fill="#f9f9f9" stroke="#ddd" stroke-width="0.5"/>
+    </svg>
+    <div class="rose-stem"></div>
+  </div>
+
+  <div class="rose right">
+    <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="22" cy="22" r="10" fill="white" stroke="#ccc" stroke-width="1"/>
+      <ellipse cx="22" cy="14" rx="8" ry="10" fill="white" stroke="#ccc" stroke-width="0.8"/>
+      <ellipse cx="30" cy="19" rx="8" ry="10" fill="white" stroke="#ccc" stroke-width="0.8" transform="rotate(45 30 19)"/>
+      <ellipse cx="14" cy="19" rx="8" ry="10" fill="white" stroke="#ccc" stroke-width="0.8" transform="rotate(-45 14 19)"/>
+      <ellipse cx="29" cy="29" rx="7" ry="9" fill="white" stroke="#ccc" stroke-width="0.8" transform="rotate(120 29 29)"/>
+      <ellipse cx="15" cy="29" rx="7" ry="9" fill="white" stroke="#ccc" stroke-width="0.8" transform="rotate(-120 15 29)"/>
+      <circle cx="22" cy="22" r="6" fill="#f9f9f9" stroke="#ddd" stroke-width="0.5"/>
+    </svg>
+    <div class="rose-stem"></div>
+  </div>
+
+  <script>
+    function openEnvelope() {
+      document.querySelector('.envelope').classList.add('open');
+      setTimeout(() => {
+        document.querySelectorAll('.rose').forEach(r => r.classList.add('show'));
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
